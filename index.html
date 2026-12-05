@@ -773,6 +773,7 @@ main section.current{opacity:1;visibility:visible;pointer-events:auto;transform:
 
 /* Shared moving portrait, independent of chapter transitions. */
 #portrait{position:fixed;left:0;top:0;width:280px;height:350px;aspect-ratio:auto;z-index:8;pointer-events:none;opacity:0;transform-origin:center;transition:transform .85s cubic-bezier(.22,.8,.25,1),width .85s cubic-bezier(.22,.8,.25,1),height .85s cubic-bezier(.22,.8,.25,1),opacity .45s;will-change:transform,width,height;overflow:hidden}
+#portrait.portrait-cutout{background:transparent;border-color:transparent;box-shadow:none;border-radius:0}
 #portrait img{transition:opacity .75s ease;object-fit:cover}
 #home{flex-direction:row;justify-content:space-between;gap:5vw;text-align:left;padding-left:10vw!important;padding-right:10vw!important}
 .hero-copy{flex:1;min-width:0}.hero h1{font-size:clamp(36px,6.2vw,88px);line-height:1.04}.hero-right{width:min(38vw,440px);display:flex;flex-direction:column;align-items:center;gap:15px;flex-shrink:0}.photo-slot{width:min(27vw,290px,39vh);aspect-ratio:4/5;flex-shrink:0}.hero-card{width:100%;padding:17px 20px}.hero-card h3{font-size:19px;margin-bottom:5px}.hero-card p{font-size:14px;line-height:1.5}.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.hero-tags span{padding:5px 10px;border-radius:99px;background:#ffffff18;font-size:11px}.second .photo-slot{width:min(23vw,250px,35vh)}.third .photo-slot{width:min(26vw,280px,38vh);order:2}.hero-copy .kicker{margin-bottom:18px}
@@ -807,6 +808,7 @@ for(const id of ['about','future']){const slot=document.createElement('div');slo
 function movePortrait(i){
  const slot=pages[i].querySelector('.photo-slot');
  portrait.style.opacity=slot?'1':'0';portrait.setAttribute('aria-hidden',String(!slot));
+ portrait.classList.toggle('portrait-cutout',i===0);
  if(!slot)return;
  // offset chain avoids the incoming chapter's animated transform.
  let x=0,y=0,el=slot;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}
