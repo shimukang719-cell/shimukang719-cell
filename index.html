@@ -10,16 +10,38 @@
   <link rel="stylesheet" href="style.css">
   <script src="water.js" defer></script>
   <script src="navigation.js" defer></script>
+<style id="ep-menu-style">
+  .portfolio-link.ep-menu { z-index: 5; display:block; padding:0; color:#fffaf0; background:#04152ae8; font: 400 14px/1.35 "DM Sans", sans-serif; text-align:left; }
+  .ep-menu summary { list-style:none; display:flex; align-items:center; gap:9px; min-height:44px; padding:10px 17px; cursor:pointer; white-space:nowrap; border-radius:100px; }
+  .ep-menu summary::-webkit-details-marker { display:none; }
+  .ep-menu summary svg { color:#ffdda0; flex:none; }
+  .ep-menu .ep-chevron { margin-left:3px; transition:transform .18s ease; }
+  .ep-menu[open] .ep-chevron { transform:rotate(180deg); }
+  .ep-menu-panel { position:absolute; top:calc(100% + 10px); left:0; width:min(340px,calc(100vw - 32px)); max-height:min(65vh,460px); overflow:auto; overscroll-behavior:contain; padding:8px; border:1px solid #c6e4ff52; border-radius:18px; background:#061b32f5; box-shadow:0 12px 40px #0007; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+  .ep-menu-panel a { display:block; color:#f5f8ff; text-decoration:none; padding:11px 12px; border-radius:10px; white-space:normal; }
+  .ep-menu-panel a:hover, .ep-menu-panel a[aria-current="page"] { color:#ffdda0; background:#ffffff12; }
+  .ep-menu-panel a.ep-sub { padding-left:28px; font-size:13px; }
+  .ep-menu summary:focus-visible, .ep-menu-panel a:focus-visible { outline:2px solid #ffdda0; outline-offset:-2px; }
+  @media(max-width:740px) { .topbar .portfolio-link.ep-menu { position:relative; padding:0; } .ep-menu summary { padding:8px 14px; } }
+  @media print { .portfolio-link.ep-menu { display:none; } }
+</style>
 </head>
 <body>
   <canvas id="water" aria-hidden="true"></canvas>
   <header class="topbar">
-    <a class="portfolio-link" href="https://sites.ptechireland-eportfolio.ie/mukang29/" target="_top" referrerpolicy="no-referrer">
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 12H4m7-7-7 7 7 7"/>
-      </svg>
-      Back to my ePortfolio
-    </a>
+    <details class="portfolio-link ep-menu" id="ep-menu">
+    <summary aria-label="ePortfolio Menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> ePortfolio Menu <svg class="ep-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="ep-menu-panel" role="navigation" aria-label="School ePortfolio pages">
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/" target="_top" referrerpolicy="no-referrer">Welcome to My ePortfolio</a>
+      <a href="https://shimukang719-cell.github.io/shimukang719-cell/" target="_top" referrerpolicy="no-referrer" aria-current="page">About Me</a>
+      <a href="https://shimukang719-cell.github.io/my-career/" target="_top" referrerpolicy="no-referrer">My Career</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/my-ptech-learning/" target="_top" referrerpolicy="no-referrer">My P-TECH Learning</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/skills-for-business/" target="_top" referrerpolicy="no-referrer" class="ep-sub">Skills for Business</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/skills-for-digital/" target="_top" referrerpolicy="no-referrer" class="ep-sub">Skills for Digital</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/reflections/" target="_top" referrerpolicy="no-referrer">Reflections</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/useful-things-and-other-learning/" target="_top" referrerpolicy="no-referrer">Useful Things and Other Learning</a>
+    </div>
+  </details>
     <nav aria-label="Portfolio sections">
       <a href="#home" aria-current="location">Home</a>
       <a href="#about">About</a>
@@ -173,5 +195,17 @@
     <nav id="pageDots" aria-label="Page navigation"></nav>
     <span id="pageCount" aria-live="polite"></span>
   </footer>
+<script id="ep-menu-script">
+(() => {
+  const menu = document.getElementById('ep-menu');
+  if (!menu) return;
+  document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
+  menu.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+  menu.addEventListener('wheel', event => event.stopPropagation(), {passive:true});
+})();
+</script>
 </body>
 </html>
