@@ -1,0 +1,382 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/instrumentserif-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/instrumentserif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dmsans-normal.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --paper: #fffaf0;
+  --gold: #ffdda0;
+  --navy: #05152a;
+  --serif: "Instrument Serif", Georgia, serif;
+  --edge: clamp(20px, 2.5vw, 46px);
+  --top: clamp(85px, 11svh, 115px);
+  --bottom: clamp(62px, 8svh, 90px);
+  background: var(--navy);
+  scroll-snap-type: y mandatory;
+}
+
+*, *::before, *::after { box-sizing: border-box }
+body, h1, h2, h3, figure, p, ul { margin: 0 }
+body {
+  font: 400 clamp(16px, 1.18vw, 21px)/1.66 "DM Sans", sans-serif;
+  color: #f5f8ff;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+img { display: block; width: 100%; height: auto }
+ul { padding: 0; list-style: none }
+p, li { text-wrap: balance }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The same water surface and reduced-motion behaviour as My Career. */
+#water, body::before {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+#water:not(.active) { background: var(--navy) url("assets/sea.webp") center / 100% 100% no-repeat }
+body::before {
+  content: "";
+  background: linear-gradient(90deg, transparent 20%, #02102938 32%, #02102938 68%, transparent 82%);
+  z-index: -1;
+}
+
+.topbar, footer {
+  position: fixed;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--edge);
+  z-index: 2;
+  font-size: 14px;
+  color: var(--paper);
+  text-shadow: 0 1px 5px #021329;
+}
+.topbar {
+  top: 0;
+  height: var(--top);
+  background: linear-gradient(#04152ad9, #04152a70 55%, transparent);
+}
+.portfolio-link {
+  position: absolute;
+  left: var(--edge);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 1px solid #c6e4ff52;
+  border-radius: 100px;
+  background: #04152a;
+  line-height: 1.35;
+}
+.portfolio-link svg { color: var(--gold) }
+.portfolio-link:hover { border-color: var(--gold); background: #0b2844 }
+.topbar nav { display: flex; gap: clamp(20px, 2.4vw, 46px) }
+.topbar nav a { display: flex; align-items: center; min-height: 44px }
+.topbar nav a:hover, .topbar nav a[aria-current] { color: var(--gold) }
+.topbar nav a[aria-current] { text-decoration: underline; text-underline-offset: 7px }
+footer {
+  bottom: 0;
+  min-height: var(--bottom);
+  font-size: 13px;
+  background: linear-gradient(transparent, #04152ab8 70%, #04152ad9);
+  font-variant-numeric: tabular-nums;
+}
+.signature { position: absolute; left: var(--edge) }
+#pageCount { position: absolute; right: var(--edge); letter-spacing: .08em }
+#pageDots { display: flex }
+#pageDots a { display: grid; place-items: center; width: 30px; height: 44px }
+#pageDots a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid #e6f3ffdb;
+  border-radius: 50%;
+}
+#pageDots a:hover::after, #pageDots a[aria-current]::after {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.35);
+}
+
+/* Full-height chapters use normal document scrolling when content is longer. */
+main section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: var(--top) var(--bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-shadow: 0 2px 16px #0213299e;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* A chapter taller than the viewport must also be reachable at its end. */
+main section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: end;
+}
+h1, h2, h3, .subtitle {
+  font: 400 1em/1.05 var(--serif);
+  color: var(--paper);
+  letter-spacing: -.02em;
+}
+h1, h2 {
+  font-size: clamp(76px, min(7.5vw, 13svh), 138px);
+  word-spacing: .04em;
+}
+h2 { margin-bottom: clamp(25px, 4.5svh, 55px) }
+h3, .subtitle {
+  font-size: clamp(34px, 3vw, 54px);
+  line-height: 1.12;
+  color: var(--gold);
+}
+.eyebrow {
+  margin-bottom: 16px;
+  font-size: clamp(11px, .84vw, 14px);
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: .24em;
+  color: #dfebfb;
+}
+.copy { width: min(37%, 665px) }
+.crest { height: clamp(68px, 9.6svh, 100px); width: auto; margin: 0 auto clamp(16px, 2.8svh, 34px) }
+#home .eyebrow { margin-bottom: 10px }
+#home h1 { font-size: min(5.85vw, 12svh, 116px) }
+.subtitle { margin-top: clamp(15px, 2.4svh, 26px) }
+.intro { margin-top: clamp(18px, 3.3svh, 40px) }
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+  font-size: clamp(13px, 1vw, 17px);
+  color: #d3e2ef;
+}
+.topics li + li::before { content: "·"; padding-inline: .75em; color: var(--gold) }
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(20px, 4svh, 50px);
+  min-height: 44px;
+  color: var(--gold);
+}
+.explore span { font-size: 1.25em }
+.explore:hover { color: white }
+.print, .journey-gallery a {
+  background: #fffdf6;
+  box-shadow: 0 15px 50px #01081778, 0 4px 8px #0108174a;
+  padding: clamp(7px, .6vw, 12px);
+}
+.print {
+  position: absolute;
+  top: 53%;
+  left: min(71%, calc(50% + 396px));
+  transform: translateY(-50%) rotate(3.35deg);
+  width: min(25%, 39svh, 420px);
+}
+.portrait { top: 55% }
+.portrait img {
+  background: linear-gradient(150deg, #c0d8ec, #eaf3f8 58%, #b8cfe0);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.location { margin-top: 1.6em; color: var(--gold); font-size: .92em }
+#future .print { width: min(26%, 490px) }
+#future h2 { font-size: min(6.6vw, 12svh, 122px) }
+.goals li { max-width: 24em; margin-inline: auto }
+.goals li + li::before {
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: clamp(15px, 2.5svh, 26px) auto;
+  content: "";
+  background: #ffdda07a;
+}
+
+/* Wider sections have a darker water surface under the text. */
+#projects, #interests, #journey {
+  background: linear-gradient(90deg, transparent, #021229b0 16%, #02122960 50%, #021229b0 84%, transparent);
+}
+.projects-list, .interests-list {
+  width: min(76%, 1100px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 1.5em;
+}
+.projects-list article { padding: 10px 4% }
+.projects-list article + article { border-left: 1px solid #ffdda066 }
+.projects-list p, .interests-list p, .timeline p { font-size: clamp(15px, 1.08vw, 19px); line-height: 1.5 }
+.projects-list p { margin-top: .8em; color: #d3e2ef }
+.interests-list {
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 5svh, 56px) 4%;
+  margin-top: .5em;
+}
+.interests-list h3 { font-size: clamp(30px, 2.5vw, 42px); margin-bottom: 12px }
+.closing {
+  font: italic 400 clamp(25px, 2.3vw, 42px)/1.3 var(--serif);
+  color: var(--paper);
+  width: min(59%, 740px);
+  margin-top: clamp(32px, 6svh, 72px);
+}
+.journey-content {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 8%;
+  width: min(76%, 1150px);
+}
+.timeline { text-align: left; border-left: 1px solid #ffdda05c; padding-left: 25px }
+.timeline article { position: relative }
+.timeline article + article { margin-top: clamp(12px, 1.8svh, 22px) }
+.timeline article::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  left: -29px;
+  top: .8em;
+  background: var(--gold);
+}
+.timeline h3 { font-size: clamp(24px, 2vw, 34px); margin-bottom: 4px }
+.album h3 { margin-bottom: 22px }
+.journey-gallery { display: grid; gap: 16px 10px; grid-template-columns: repeat(6, minmax(0, 1fr)) }
+.journey-gallery a { grid-column: span 2; padding: 5px; transform: rotate(2deg) }
+.journey-gallery a:nth-child(even) { transform: rotate(-3deg) }
+.journey-gallery a:nth-child(4) { grid-column: 2 / span 2 }
+.journey-gallery img { aspect-ratio: 1; object-fit: cover }
+.journey-gallery a:hover, .journey-gallery a:focus-visible { transform: scale(1.06); z-index: 1 }
+
+@media (max-width: 1000px) {
+  .topbar { justify-content: flex-end }
+  .topbar nav { gap: clamp(14px, 2.4vw, 22px) }
+}
+@media (max-width: 950px), (max-aspect-ratio: 4/5) {
+  #water:not(.active) { background-image: url("assets/sea-mobile.webp") }
+  body { font-size: 16px; line-height: 1.58 }
+  body::before { background: linear-gradient(90deg, #04152b33, #04152b99 14%, #04152b99 86%, #04152b33) }
+  .crest { height: 66px; margin-bottom: 16px }
+  .copy, .opening { width: min(87%, 540px) }
+  h1, h2, #future h2 { font-size: clamp(48px, 14vw, 85px) }
+  #home h1 { font-size: clamp(42px, 11vw, 70px) }
+  .print, #future .print {
+    position: static;
+    width: min(60vw, 30svh, 278px);
+    transform: rotate(2.4deg);
+    margin-top: 32px;
+  }
+  .portrait { width: min(48vw, 23svh, 202px); margin-top: 24px }
+  #future .print { width: min(75vw, 390px) }
+  .explore { margin-top: 20px }
+  .journey-content { grid-template-columns: 1fr; width: min(82%, 500px); gap: 42px }
+  .album { padding-bottom: 16px }
+  .interests-list, .projects-list { width: 86% }
+  .interests-list { grid-template-columns: repeat(2, 1fr) }
+  .closing { width: 80% }
+}
+@media (max-width: 740px) {
+  :root { --top: 114px; --bottom: 54px; --edge: 16px }
+  .topbar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 12px;
+    background: linear-gradient(var(--navy) 80%, transparent);
+  }
+  .portfolio-link { position: static; align-self: flex-start; font-size: 13px; padding: 8px 14px }
+  .topbar nav { width: 100%; justify-content: space-between; gap: 0; font-size: clamp(12px, 3.25vw, 15px) }
+  .topbar nav a { min-height: 42px }
+  .signature span { display: none }
+  footer { background: linear-gradient(transparent, var(--navy) 36%) }
+  #pageDots a { width: 26px }
+  .eyebrow { font-size: 11px; margin-bottom: 10px }
+  .crest { height: 57px; margin-bottom: 12px }
+  #home .eyebrow { margin-bottom: 6px; font-size: 10px }
+  .subtitle { font-size: clamp(26px, 6.7vw, 34px); margin-top: 10px }
+  .intro { margin-top: 16px }
+  .topics { font-size: 12px; margin: 12px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 0 }
+  .topics li + li::before { content: none }
+  .topics li:nth-child(odd) { border-right: 1px solid #ffdda080 }
+  .portrait { margin-top: 20px; width: min(48vw, 22svh, 194px) }
+  .explore { margin-top: 12px }
+  .projects-list { grid-template-columns: 1fr; gap: 26px; margin-top: 0 }
+  .projects-list article + article { border-left: none; border-top: 1px solid #ffdda066; padding-top: 32px }
+  .interests-list { gap: 23px 4%; width: 90% }
+  .interests-list p { font-size: 14px }
+  .interests-list h3 { font-size: clamp(24px, 6vw, 30px); margin-bottom: 6px }
+  .closing { font-size: 22px; margin-block: 28px 12px }
+  .timeline { padding-left: 16px }
+  .timeline article::before { left: -20px }
+  .journey-content { width: 86% }
+  .journey-gallery { gap: 14px 8px }
+  .journey-gallery a { padding: 3px }
+}
+@media (max-width: 370px) {
+  :root { --edge: 10px }
+  .topbar nav { font-size: 11px }
+  .topics { font-size: 11px }
+  .portfolio-link { padding-inline: 12px }
+}
+@media (min-width: 951px) and (max-height: 660px) {
+  #home h1 { font-size: min(5.85vw, 76px) }
+  #future h2 { font-size: min(6.6vw, 76px) }
+  .print { min-width: 210px }
+}
+@media (max-height: 540px) and (min-width: 600px) {
+  :root { --top: 64px; --bottom: 46px }
+  .topbar { flex-direction: row; justify-content: space-between; padding-top: 0 }
+  .portfolio-link { position: static; align-self: center }
+  .topbar nav { width: auto; gap: 12px; font-size: 12px }
+  .print { min-width: 140px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  #water:not(.active) { animation: tide 9s ease-in-out infinite alternate }
+  @keyframes tide { to { transform: scale(1.045) } }
+  .journey-gallery a { transition: transform .2s ease }
+}
+@media print {
+  html { color-scheme: light; background: white; scroll-snap-type: none }
+  #water, body::before, .topbar, footer, .explore { display: none }
+  body, h1, h2, h3, .eyebrow, .subtitle, .topics, .location, .projects-list p, .closing { color: #091932 }
+  main section { min-height: auto; padding: 2rem; background: none !important; text-shadow: none; break-inside: avoid }
+}
