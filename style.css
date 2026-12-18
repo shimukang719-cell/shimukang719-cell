@@ -211,9 +211,16 @@ h3, .subtitle {
   transform: translateY(-50%) rotate(3.35deg);
   width: min(25%, 39svh, 420px);
 }
-.portrait { top: 55% }
+.portrait {
+  top: 55%;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  pointer-events: none;
+  user-select: none;
+}
 .portrait img {
-  background: linear-gradient(150deg, #c0d8ec, #eaf3f8 58%, #b8cfe0);
+  -webkit-user-drag: none;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center bottom;
