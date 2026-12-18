@@ -213,6 +213,7 @@ h3, .subtitle {
 }
 .portrait {
   top: 55%;
+  transform: translateY(-50%);
   background: none;
   padding: 0;
   box-shadow: none;
@@ -311,7 +312,7 @@ h3, .subtitle {
     transform: rotate(2.4deg);
     margin-top: 32px;
   }
-  .portrait { width: min(48vw, 23svh, 202px); margin-top: 24px }
+  .portrait { transform: none; width: min(48vw, 23svh, 202px); margin-top: 24px }
   #future .print { width: min(75vw, 390px) }
   .explore { margin-top: 20px }
   .journey-content { grid-template-columns: 1fr; width: min(82%, 500px); gap: 42px }
@@ -378,6 +379,17 @@ h3, .subtitle {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   #water:not(.active) { animation: tide 9s ease-in-out infinite alternate }
+  @supports (animation-timeline: scroll()) and (animation-range: 0px 45svh) {
+    .portrait img {
+      animation: portrait-pull auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 45svh;
+    }
+    @keyframes portrait-pull {
+      from { transform: translateY(0) }
+      to { transform: translateY(min(10svh, 84px)) }
+    }
+  }
   @keyframes tide { to { transform: scale(1.045) } }
   .journey-gallery a { transition: transform .2s ease }
 }
