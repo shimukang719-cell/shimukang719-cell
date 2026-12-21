@@ -227,13 +227,16 @@ main,main section,.topbar,footer{text-shadow:none!important}
 </script>
 <style>
 @media screen and (prefers-reduced-motion: no-preference) {
-  main .fade-item { opacity: 0 }
+  main .fade-item { opacity: 0; translate: 0 -36px }
   main .in-view .fade-item {
     opacity: 1;
-    transition: opacity 560ms ease-out var(--fade-delay);
+    translate: none;
+    transition: opacity 1.25s ease-in-out var(--fade-delay),
+                translate 1.4s cubic-bezier(.32, .05, .2, 1) var(--fade-delay);
   }
   main .fade-item:focus-within, main a:focus .fade-item {
     opacity: 1;
+    translate: none;
     transition: none;
   }
 }
@@ -245,7 +248,7 @@ main,main section,.topbar,footer{text-shadow:none!important}
     if (!event.matches) return;
     document.querySelectorAll('main .fade-item').forEach(item => {
       for (const effect of item.getAnimations()) {
-        if (effect.transitionProperty === 'opacity') effect.cancel();
+        if (['opacity', 'translate'].includes(effect.transitionProperty)) effect.cancel();
       }
     });
   });
@@ -256,7 +259,7 @@ main,main section,.topbar,footer{text-shadow:none!important}
   }, {threshold: 0.05});
   document.querySelectorAll('main > section').forEach(section => {
     const items = section.querySelectorAll('h1, h2:not(.visually-hidden), h3, p, li, img, .explore');
-    const step = Math.min(115, 1350 / Math.max(1, items.length - 1));
+    const step = Math.min(230, 2700 / Math.max(1, items.length - 1));
     observer.observe(section);
     items.forEach((item, index) => {
       item.style.setProperty('--fade-delay', Math.round(index * step) + 'ms');
