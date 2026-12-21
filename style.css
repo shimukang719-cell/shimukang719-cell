@@ -200,9 +200,7 @@ h3, .subtitle {
 .explore span { font-size: 1.25em }
 .explore:hover { color: white }
 .print, .journey-gallery a {
-  background: #fffdf6;
   box-shadow: 0 15px 50px #01081778, 0 4px 8px #0108174a;
-  padding: clamp(7px, .6vw, 12px);
 }
 .print {
   position: absolute;
@@ -288,7 +286,7 @@ h3, .subtitle {
 .timeline h3 { font-size: clamp(24px, 2vw, 34px); margin-bottom: 4px }
 .album h3 { margin-bottom: 22px }
 .journey-gallery { display: grid; gap: 16px 10px; grid-template-columns: repeat(6, minmax(0, 1fr)) }
-.journey-gallery a { grid-column: span 2; padding: 5px; transform: rotate(2deg) }
+.journey-gallery a { grid-column: span 2; transform: rotate(2deg) }
 .journey-gallery a:nth-child(even) { transform: rotate(-3deg) }
 .journey-gallery a:nth-child(4) { grid-column: 2 / span 2 }
 .journey-gallery img { aspect-ratio: 1; object-fit: cover }
@@ -356,7 +354,6 @@ h3, .subtitle {
   .timeline article::before { left: -20px }
   .journey-content { width: 86% }
   .journey-gallery { gap: 14px 8px }
-  .journey-gallery a { padding: 3px }
 }
 @media (max-width: 370px) {
   :root { --edge: 10px }
