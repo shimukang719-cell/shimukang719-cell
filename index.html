@@ -25,6 +25,24 @@
   @media(max-width:740px) { .topbar .portfolio-link.ep-menu { position:relative; padding:0; } .ep-menu summary { padding:8px 14px; } }
   @media print { .portfolio-link.ep-menu { display:none; } }
 </style>
+<style id="white-liquid-glass">/* White liquid glass theme */
+@media screen {
+:root{color-scheme:light;--paper:#172332;--gold:#315b78;--navy:#fff;background:#fff!important}
+body{color:#243444!important;background:transparent!important;isolation:isolate}
+#water{filter:grayscale(1) invert(1);opacity:.23;background-color:#071525!important}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(ellipse at 38% 42%,#ffffff00 0px,#ffffff00 34px,#a5bdcc24 38px,#ffffffb0 42px,#ffffff00 49px);background-size:140% 140%;animation:glass-wave 16s ease-in-out infinite alternate}
+@keyframes glass-wave{from{background-position:0% 0%}to{background-position:100% 80%}}
+h1,h2,h3,.subtitle,.eyebrow,.topics,.location,.closing,.projects-list p,small,em,p,footer{color:#243444!important}
+main,main section,.topbar,footer{text-shadow:none!important}
+#projects,#interests,#journey{background:transparent!important}
+.topbar,footer{background:#ffffffa8!important;backdrop-filter:blur(18px);color:#243444!important}
+.portfolio-link.ep-menu,.ep-menu-panel,.gis-side-link,.reflection-content section,button:not(#choose){background:#ffffffb8!important;color:#243444!important;border:1px solid #a9bacb80!important;box-shadow:0 8px 28px #50677d18!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.ep-menu summary svg,.ep-menu-panel a,.ep-menu-panel a:hover,.ep-menu-panel a[aria-current]{color:#243444!important}
+.ep-menu-panel a:hover,.ep-menu-panel a[aria-current]{background:#dce8f280!important}
+#pageDots a::after{border-color:#60788c}
+.explore:hover{color:#315b78}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+}</style>
 </head>
 <body>
   <canvas id="water" aria-hidden="true"></canvas>
