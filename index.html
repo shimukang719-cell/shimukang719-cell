@@ -258,7 +258,7 @@ main,main section,.topbar,footer{text-shadow:none!important}
     }
   }, {threshold: 0.05});
   document.querySelectorAll('main > section').forEach(section => {
-    const items = section.querySelectorAll('h1, h2:not(.visually-hidden), h3, p, li, .explore');
+    const items = section.querySelectorAll('h1, h2:not(.visually-hidden), h3, p, li, img, .explore');
     const step = Math.min(230, 2700 / Math.max(1, items.length - 1));
     observer.observe(section);
     items.forEach((item, index) => {
