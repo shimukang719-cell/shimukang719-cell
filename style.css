@@ -200,7 +200,9 @@ h3, .subtitle {
 .explore span { font-size: 1.25em }
 .explore:hover { color: white }
 .print, .journey-gallery a {
-  box-shadow: 0 15px 50px #01081778, 0 4px 8px #0108174a;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
 }
 .print {
   position: absolute;
