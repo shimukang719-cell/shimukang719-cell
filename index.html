@@ -225,5 +225,45 @@ main,main section,.topbar,footer{text-shadow:none!important}
   menu.addEventListener('wheel', event => event.stopPropagation(), {passive:true});
 })();
 </script>
+<style>
+@media screen and (prefers-reduced-motion: no-preference) {
+  main .fade-item { opacity: 0 }
+  main .in-view .fade-item {
+    opacity: 1;
+    transition: opacity 560ms ease-out var(--fade-delay);
+  }
+  main .fade-item:focus-within, main a:focus .fade-item {
+    opacity: 1;
+    transition: none;
+  }
+}
+</style>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', event => {
+    if (!event.matches) return;
+    document.querySelectorAll('main .fade-item').forEach(item => {
+      for (const effect of item.getAnimations()) {
+        if (effect.transitionProperty === 'opacity') effect.cancel();
+      }
+    });
+  });
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('in-view', entry.isIntersecting && entry.intersectionRatio >= 0.05);
+    }
+  }, {threshold: 0.05});
+  document.querySelectorAll('main > section').forEach(section => {
+    const items = section.querySelectorAll('h1, h2:not(.visually-hidden), h3, p, li, img, .explore');
+    const step = Math.min(115, 1350 / Math.max(1, items.length - 1));
+    observer.observe(section);
+    items.forEach((item, index) => {
+      item.style.setProperty('--fade-delay', Math.round(index * step) + 'ms');
+      item.classList.add('fade-item');
+    });
+  });
+})();
+</script>
 </body>
 </html>
