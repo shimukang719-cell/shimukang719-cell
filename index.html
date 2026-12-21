@@ -7,7 +7,7 @@
   <title>About Me · Mukang | P-TECH E-Portfolio</title>
   <link rel="icon" href="assets/crest.png">
   <link rel="preload" as="image" href="gallery-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=dd5d534">
+  <link rel="stylesheet" href="style.css?v=0be9968f8af7">
   <script src="water.js" defer></script>
   <script src="navigation.js" defer></script>
 <style id="ep-menu-style">
@@ -235,7 +235,12 @@ footer{background:#ffffffa8!important;backdrop-filter:blur(18px);color:#243444!i
     transition: opacity 1.25s ease-in-out var(--fade-delay),
                 translate 1.4s cubic-bezier(.32, .05, .2, 1) var(--fade-delay);
   }
-  main .fade-item:focus-within, main a:focus .fade-item {
+  main .in-view .journey-gallery a.fade-item:not(:focus) {
+    transition: opacity 1.25s ease-in-out var(--fade-delay),
+                translate 1.4s cubic-bezier(.32, .05, .2, 1) var(--fade-delay),
+                transform .2s ease;
+  }
+  main .fade-item:focus-within {
     opacity: 1;
     translate: none;
     transition: none;
@@ -259,7 +264,7 @@ footer{background:#ffffffa8!important;backdrop-filter:blur(18px);color:#243444!i
     }
   }, {threshold: 0.05});
   document.querySelectorAll('main > section').forEach(section => {
-    const items = section.querySelectorAll('h1, h2:not(.visually-hidden), h3, p, li, img, .explore');
+    const items = section.querySelectorAll('h1, h2:not(.visually-hidden), h3, p, li, .crest, figure.print, .journey-gallery > a, .explore');
     const step = Math.min(230, 2700 / Math.max(1, items.length - 1));
     observer.observe(section);
     items.forEach((item, index) => {
