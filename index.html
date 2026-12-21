@@ -30,8 +30,7 @@
 :root{color-scheme:light;--paper:#172332;--gold:#315b78;--navy:#fff;background:#fff!important}
 body{color:#243444!important;background:transparent!important;isolation:isolate}
 #water{filter:grayscale(1) invert(1);opacity:.23;background-color:#071525!important}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(ellipse at 38% 42%,#ffffff00 0px,#ffffff00 34px,#a5bdcc24 38px,#ffffffb0 42px,#ffffff00 49px);background-size:140% 140%;animation:glass-wave 16s ease-in-out infinite alternate}
-@keyframes glass-wave{from{background-position:0% 0%}to{background-position:100% 80%}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:none}
 h1,h2,h3,.subtitle,.eyebrow,.topics,.location,.closing,.projects-list p,small,em,p,footer{color:#243444!important}
 main,main section,.topbar,footer{text-shadow:none!important}
 #projects,#interests,#journey{background:transparent!important}
@@ -41,7 +40,6 @@ main,main section,.topbar,footer{text-shadow:none!important}
 .ep-menu-panel a:hover,.ep-menu-panel a[aria-current]{background:#dce8f280!important}
 #pageDots a::after{border-color:#60788c}
 .explore:hover{color:#315b78}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}
 }</style>
 <style id="transparent-ep-menu">#ep-menu, #ep-menu > summary { background:transparent!important; border:0!important; box-shadow:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; } </style>
 </head>
